@@ -1,4 +1,3 @@
-/* Скидання базових розрахунків розмірів */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -10,14 +9,13 @@ body {
     background-color: #eef2f5;
     color: #333;
     
-    /* Flexbox для центрування всієї картки по центру екрана */
     display: flex;
-    justify-content: center; /* по горизонталі */
-    align-items: center;     /* по вертикалі */
+    justify-content: center;
+    align-items: center;
+    gap: 20px; /* Відступ між картками */
     min-height: 100vh;
 }
 
-/* Стилі для самої картки */
 .card {
     background-color: #e2badb;
     width: 320px;
@@ -38,11 +36,10 @@ body {
     margin: 12px 0 20px 0;
 }
 
-/* Flexbox для бейджів зі скілами в один рядок */
-.skills {
+.skills, .socials {
     display: flex;
     justify-content: center;
-    gap: 8px; /* відступ між елементами */
+    gap: 8px;
 }
 
 .tag {
