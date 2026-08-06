@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coffee House</title>
+    <title>Coffee House — Затишна кав'ярня</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,18 +13,28 @@
 </head>
 <body>
 
-    <!-- 1. HEADER (Flexbox) -->
+    <!-- HEADER (Flexbox) -->
     <header class="main-header">
         <div class="logo" id="site-logo">☕ Coffee House</div>
         <nav class="nav-menu">
-            <a href="#">Головна</a>
+            <a href="#hero">Головна</a>
             <a href="#catalog">Меню</a>
+            <a href="#booking">Бронювання</a>
             <a href="#contacts">Контакти</a>
         </nav>
     </header>
 
-    <main class="main-content">
-        <!-- 2. КАТАЛОГ (CSS Grid) -->
+    <main>
+        <!-- HERO SECTION -->
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <h1>Краща кава у твоєму місті</h1>
+                <p>Знайди свій ідеальний смак та відпочинь у затишній атмосфері.</p>
+                <a href="#catalog" class="cta-btn">Переглянути меню</a>
+            </div>
+        </section>
+
+        <!-- CATALOG SECTION (CSS Grid) -->
         <section id="catalog" class="catalog-section">
             <h2>Наше Меню</h2>
             <div class="product-grid">
@@ -52,18 +62,47 @@
                     <button class="order-btn">Замовити</button>
                 </div>
 
-               <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=400" alt="Капучино">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=400" alt="Флет Вайт">
                     <h3>Флет Вайт</h3>
-                    <p>Подвійний еспресо з оксамитовою молочною пінкою.</p>
+                    <p>Подвійний еспресо з оксамитовою пінкою.</p>
                     <span class="price">85 ₴</span>
                     <button class="order-btn">Замовити</button>
                 </div>
             </div>
         </section>
+
+        <!-- BOOKING FORM SECTION -->
+        <section id="booking" class="booking-section">
+            <h2>Забронювати столик</h2>
+            <form class="booking-form">
+                <div class="form-group">
+                    <label for="book-name">Ваше ім'я:</label>
+                    <input type="text" id="book-name" placeholder="Ім'я" required>
+                </div>
+                <div class="form-group">
+                    <label for="book-phone">Телефон:</label>
+                    <input type="tel" id="book-phone" placeholder="+380..." required>
+                </div>
+                <div class="form-group">
+                    <label for="book-guests">Кількість гостей:</label>
+                    <select id="book-guests">
+                        <option value="1">1 особа</option>
+                        <option value="2">2 особи</option>
+                        <option value="4">4 особи</option>
+                        <option value="more">Більше 4 осіб</option>
+                    </select>
+                </div>
+                 <div class="form-group">
+                    <label for="book-name">Дата візиту:</label>
+                    <input type="date" id="book-date">
+                </div>
+                <button type="submit" class="submit-booking-btn">Підтвердити бронювання</button>
+            </form>
+        </section>
     </main>
 
-    <!-- 3. FOOTER (Flexbox) -->
+    <!-- FOOTER (Flexbox) -->
     <footer class="main-footer" id="contacts">
         <p>© 2026 Coffee House.</p>
         <div class="footer-links">

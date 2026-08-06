@@ -8,9 +8,6 @@ body {
     font-family: 'Roboto', sans-serif;
     background-color: #f8f9fa;
     color: #333;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
 }
 
 #site-logo {
@@ -19,13 +16,16 @@ body {
     color: #f39c12;
 }
 
-/* ===== FLEXBOX (Header) ===== */
+/* ===== HEADER ===== */
 .main-header {
     background-color: #2c3e50;
     padding: 15px 30px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .nav-menu {
@@ -37,23 +37,60 @@ body {
     color: #ffffff;
     text-decoration: none;
     font-size: 16px;
+    transition: color 0.3s;
 }
 
-.main-content {
-    flex: 1;
-    padding: 40px 20px;
+.nav-menu a:hover {
+    color: #f39c12;
+}
+
+/* ===== HERO SECTION ===== */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1200') center/cover no-repeat;
+    height: 50vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.cta-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #e67e22;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+/* ===== CATALOG SECTION ===== */
+.catalog-section {
+    padding: 50px 20px;
     max-width: 1100px;
     margin: 0 auto;
-    width: 100%;
 }
 
-.catalog-section h2 {
+.catalog-section h2, .booking-section h2 {
     text-align: center;
     margin-bottom: 30px;
     color: #2c3e50;
+    font-size: 28px;
 }
 
-/* ===== CSS GRID (Product Grid) ===== */
 .product-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -83,25 +120,75 @@ body {
     margin-bottom: 8px;
 }
 
+.product-card p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+    flex: 1;
+}
+
 .product-card .price {
     font-weight: bold;
     color: #e67e22;
     font-size: 18px;
+    margin-bottom: 10px;
 }
 
-    .order-btn {
+.order-btn {
     width: 100%;
     padding: 8px;
-    background-color: #e67e22; /* або #4caf50 для зеленого */
+    background-color: #e67e22;
     color: white;
     border: none;
     border-radius: 6px;
     font-weight: bold;
     cursor: pointer;
-    margin-top: 10px;
 }
 
-/* ===== FLEXBOX (Footer) ===== */
+/* ===== BOOKING SECTION ===== */
+.booking-section {
+    background-color: #ffffff;
+    padding: 20px 15px;
+    max-width: 500px;
+    margin: 0 auto 50px auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.booking-form input, .booking-form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.submit-booking-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.submit-booking-btn:hover {
+    background-color: #219150; /* Темніший зелений при наведенні */
+}
+
+/* ===== FOOTER ===== */
 .main-footer {
     background-color: #2c3e50;
     color: #ffffff;
@@ -122,9 +209,27 @@ body {
 }
 
 #insta-link {
-    color: #e1306c; /* Рожевий колір */
+    color: #e1306c;
 }
 
 #insta-link:hover {
-    text-decoration: underline; /* Підкреслення при наведенні */
+    text-decoration: underline;
+}
+
+/* ===== ДЕНЬ 7: MEDIA QUERIES ===== */
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hero-content h1 {
+        font-size: 26px;
+    }
+
+    .main-footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
 }
